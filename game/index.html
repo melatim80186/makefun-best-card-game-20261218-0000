@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAYANG — Monsoon Kite-Fighting Card Duel</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div id="sky" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="cloud cloud-a"></div><div class="cloud cloud-b"></div><div class="cloud cloud-c"></div>
+      <div class="rooftops"></div>
+      <canvas id="windCanvas" width="1280" height="480"></canvas>
+    </div>
+
+    <!-- TITLE / CAMPAIGN -->
+    <section id="titleScreen" class="screen">
+      <header id="titleHeader">
+        <div id="titleKites" aria-hidden="true"></div>
+        <div>
+          <h1 id="gameTitle">LAYANG</h1>
+          <p id="gameSubtitle">MONSOON KITE-FIGHTING CARD DUEL</p>
+          <p id="titleNumbers">48 kite cards &nbsp;·&nbsp; 4 winds on a counter wheel &nbsp;·&nbsp; 6 rival kite-masters &nbsp;·&nbsp; gust forecasts &amp; cut-the-string gambits</p>
+        </div>
+        <div id="titleButtons">
+          <button id="quickDuelButton" class="bigButton gold">⚔ QUICK DUEL</button>
+          <button id="codexButton" class="bigButton">▦ CODEX · 48 CARDS</button>
+          <button id="howToButton" class="bigButton">? HOW TO PLAY</button>
+          <button id="muteButtonTitle" class="bigButton small">♪ SOUND ON</button>
+        </div>
+      </header>
+      <h2 id="ladderHeading">🏆 CAMPAIGN LADDER — defeat each kite-master to unlock the next</h2>
+      <div id="campaignLadder"></div>
+      <p id="titleHint">Click a rival to duel · Keys 1–5 select a card · Enter ends turn · Esc opens menu</p>
+    </section>
+
+    <!-- DUEL TABLE -->
+    <section id="duelScreen" class="screen hidden">
+      <header id="duelHeader">
+        <div id="rivalBadge">
+          <div id="rivalPortrait">🪁</div>
+          <div>
+            <div id="rivalName">Rival</div>
+            <div id="rivalTitle">Kite-master</div>
+          </div>
+          <div id="rivalLife" class="lifeOrb enemy" title="Rival kite integrity">♥ 30</div>
+        </div>
+        <div id="enemyHandWrap">
+          <span class="miniLabel">RIVAL HAND</span>
+          <div id="enemyHand"></div>
+        </div>
+        <div id="forecastStrip" title="Gust forecast">
+          <span class="miniLabel">🌬 GUST FORECAST</span>
+          <div id="forecastChips"></div>
+        </div>
+        <div id="intentBanner" title="Telegraphed rival intent">
+          <span class="miniLabel">👁 RIVAL INTENT</span>
+          <div id="intentText">—</div>
+        </div>
+        <div id="headerButtons">
+          <div id="turnBadge">TURN 1</div>
+          <button id="muteButton" class="iconButton" title="Toggle sound">♪</button>
+          <button id="menuButton" class="iconButton" title="Menu (Esc)">☰</button>
+        </div>
+      </header>
+
+      <div id="tableMiddle">
+        <aside id="playerRail">
+          <div id="playerBadge">
+            <div class="miniLabel">YOU · KITE INTEGRITY</div>
+            <div id="playerLife" class="lifeOrb player">♥ 30</div>
+          </div>
+          <div id="tensionBox">
+            <div class="miniLabel">🧵 STRING TENSION (ENERGY)</div>
+            <div id="tensionPips"></div>
+            <div id="deckCounts">Deck 43 · Discard 0</div>
+          </div>
+          <div id="wheelBox">
+            <div class="miniLabel">COUNTER WHEEL · +2 DAMAGE</div>
+            <div id="counterWheel"></div>
+          </div>
+          <button id="cutStringButton" title="Once per duel: sacrifice your kite to destroy an enemy kite, deal 3 and draw 1">
+            ✂ CUT THE STRING<br><small>once per duel gambit</small>
+          </button>
+          <button id="endTurnButton">END TURN ⏎</button>
+        </aside>
+
+        <div id="skyLanes">
+          <div id="enemyLanes" class="laneRow"></div>
+          <div id="gustDivider"><span id="gustDividerText">🌬 GUST</span></div>
+          <div id="playerLanes" class="laneRow"></div>
+        </div>
+      </div>
+
+      <footer id="handFooter">
+        <div id="logLine">Your move, kite-master.</div>
+        <div id="playerHand"></div>
+        <div id="handHint">1–5 select · click a glowing lane to play · click a ready kite, then a target, to attack</div>
+      </footer>
+    </section>
+
+    <!-- CODEX -->
+    <section id="codexScreen" class="screen hidden overlayScreen">
+      <header class="overlayHeader">
+        <h2>▦ CODEX — all 48 cards of the monsoon deck</h2>
+        <button class="bigButton backButton" data-back>← BACK</button>
+      </header>
+      <div id="codexGrid"></div>
+    </section>
+
+    <!-- HOW TO PLAY -->
+    <section id="howScreen" class="screen hidden overlayScreen">
+      <header class="overlayHeader">
+        <h2>? HOW TO PLAY — read the wind, cut the string</h2>
+        <button class="bigButton backButton" data-back>← BACK</button>
+      </header>
+      <div id="howGrid">
+        <article><h3>🪁 The duel</h3><p>Two kite-masters, <b>30 integrity</b> each, a hand of 5 from a <b>48-card deck</b>, and <b>3 sky lanes</b> per side. Reduce the rival to 0 before your own kite falls.</p></article>
+        <article><h3>🧵 String tension</h3><p>Your energy grows by 1 every turn (3 → 8). Spend it on kite cards and maneuvers. Unspent tension is lost — fly boldly.</p></article>
+        <article><h3>🧭 Counter wheel</h3><p><b>North beats East, East beats South, South beats West, West beats North.</b> A countering kite deals <b>+2 damage</b>. Match suits to lanes on purpose.</p></article>
+        <article><h3>🌬 Gust forecast</h3><p>The next two winds are forecast face-up. Kites matching the <b>current gust</b> attack for <b>+1</b>. Plan this turn — and set up the next.</p></article>
+        <article><h3>⚔ Attacking</h3><p>Click a ready (glowing) kite, then an enemy kite. A kite guarding the opposing lane <b>blocks</b> direct dives — cut it first, or dive through an empty lane at the rival. Defenders strike back. <b>Swift</b> kites attack the turn they launch.</p></article>
+        <article><h3>✂ Cut the string</h3><p>Once per duel: sacrifice one of your kites to <b>destroy any enemy kite</b>, deal <b>3 damage</b> to the rival and draw a card. The classic gambit.</p></article>
+        <article><h3>👁 Rival intent</h3><p>Every rival telegraphs their next plan at the top of the table. Later masters hit harder, counter your suits, and save tension for legends.</p></article>
+        <article><h3>⌨ Controls</h3><p>Mouse for everything. <b>1–5</b> select a hand card, <b>Enter / Space</b> ends the turn, <b>Esc</b> returns to the menu.</p></article>
+      </div>
+    </section>
+
+    <!-- END SCREEN -->
+    <section id="endScreen" class="screen hidden">
+      <div id="endCard">
+        <div id="endKite" aria-hidden="true">🪁</div>
+        <h2 id="endTitle">VICTORY</h2>
+        <p id="endSubtitle">The rival kite spirals into the rooftops.</p>
+        <div id="endStats"></div>
+        <div id="endButtons">
+          <button id="rematchButton" class="bigButton gold">↻ REMATCH</button>
+          <button id="nextRivalButton" class="bigButton">🏆 NEXT RIVAL →</button>
+          <button id="endMenuButton" class="bigButton">☰ CAMPAIGN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="floatLayer" aria-hidden="true"></div>
+    <div id="toast" class="hidden"></div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
