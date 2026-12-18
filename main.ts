@@ -1,3 +1,10 @@
+// LAYANG hand-in: this program delivers the monsoon kite-fighting card duel built for
+// best-card-game-20261218-0000. The game itself lives under game/ as plain static files:
+// 48 kite cards across 4 winds on a counter wheel, 6 rival kite-masters, gust forecasts
+// that reward planning two winds ahead, and a once-per-duel cut-the-string gambit.
+// The screenshots under screenshots/ show the title ladder, a mid-duel table with both
+// hands and life totals readable, and the win and loss screens. Nothing here reaches
+// the network; the dossier is built locally from the files beside this entrypoint.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
